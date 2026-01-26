@@ -405,25 +405,45 @@ if run_as_user /bin/bash "$CONFIG_SCRIPT"; then
     if [[ "$SERVER" == "y" || "$SERVER" == "Y" ]]; then
         echo "Creating RustDesk server mode LaunchAgent..."
 
-        SERVER_PLIST="/Library/LaunchAgents/com.copiousit.rustdesk-server.plist"
+        SERVER_PLIST="/Library/LaunchAgents/com.carriez.RustDesk_server.plist"
 
         cat > "$SERVER_PLIST" <<SERVER_PLIST_EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-    <key>Label</key>
-    <string>com.copiousit.rustdesk-server</string>
-    <key>ProgramArguments</key>
-    <array>
-        <string>/Applications/RustDesk.app/Contents/MacOS/RustDesk</string>
-        <string>--server</string>
-    </array>
-    <key>RunAtLoad</key>
-    <true/>
-    <key>KeepAlive</key>
-    <true/>
-</dict>
+    <dict>
+        <key>Label</key>
+        <string>com.carriez.RustDesk_server</string>
+
+	<key>AssociatedBundleIdentifiers</key>
+	<string>com.carriez.rustdesk</string>
+
+        <key>LimitLoadToSessionType</key>
+        <array>
+          <string>LoginWindow</string>
+          <string>Aqua</string>
+        </array>
+        <key>KeepAlive</key>
+        <dict>
+            <key>SuccessfulExit</key>
+            <false />
+            <key>AfterInitialDemand</key>
+            <false />
+        </dict>
+        <key>ThrottleInterval</key>
+        <integer>1</integer>
+        <key>RunAtLoad</key>
+        <true />
+        <key>ProgramArguments</key>
+        <array>
+            <string>/Applications/RustDesk.app/Contents/MacOS/RustDesk</string>
+            <string>--server</string>
+        </array>
+        <key>WorkingDirectory</key>
+        <string>/Applications/RustDesk.app/Contents/MacOS/</string>
+        <key>ProcessType</key>
+        <string>Interactive</string>
+    </dict>
 </plist>
 SERVER_PLIST_EOF
 
@@ -464,6 +484,8 @@ echo "..............................................."
 
 # Cleanup downloaded DMG
 rm -f "$dmg_file"
+
+
 
 
 ```
